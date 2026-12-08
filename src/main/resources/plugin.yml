@@ -1,0 +1,44 @@
+name: NotCheat
+version: 1.0.0
+main: ru.troll.notcheat.TrollPlugin
+api-version: '1.20'
+author: Troll
+description: Легальный плагин-троллинг для своего сервера. 100% not cheat.
+commands:
+  vanish:
+    description: Стать невидимым для других игроков
+    usage: /vanish [on|off]
+    permission: troll.vanish
+  inventory:
+    description: Посмотреть и изменить инвентарь игрока
+    usage: /inventory <ник>
+    permission: troll.inventory
+  glow:
+    description: Подсветить игрока или всех сквозь стены
+    usage: /glow <ник|all> | /glow off <ник|all>
+    permission: troll.glow
+  spectate:
+    description: Режим спектатора с телепортом к игроку
+    usage: /spectate <ник> | /spectate off
+    permission: troll.spectate
+permissions:
+  troll.vanish:
+    description: Доступ к /vanish
+    default: op
+  troll.inventory:
+    description: Доступ к /inventory
+    default: op
+  troll.glow:
+    description: Доступ к /glow
+    default: op
+  troll.spectate:
+    description: Доступ к /spectate
+    default: op
+  troll.admin:
+    description: Доступ ко всем командам плагина
+    default: op
+    children:
+      troll.vanish: true
+      troll.inventory: true
+      troll.glow: true
+      troll.spectate: true
