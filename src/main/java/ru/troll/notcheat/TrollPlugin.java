@@ -240,7 +240,7 @@ public class TrollPlugin extends JavaPlugin implements Listener {
     @EventHandler
     public void onInventoryClick(InventoryClickEvent event) {
         Inventory top = event.getView().getTopInventory();
-        if (!(top.getHolder() instanceof InventoryHolder)) return;
+        if (!(top.getHolder() instanceof InventoryHolderImpl)) return;
 
         // Запрещаем трогать служебные слоты 41-44 (заливка).
         int rawSlot = event.getRawSlot();
@@ -252,7 +252,7 @@ public class TrollPlugin extends JavaPlugin implements Listener {
     @EventHandler
     public void onInventoryDrag(InventoryDragEvent event) {
         Inventory top = event.getView().getTopInventory();
-        if (!(top.getHolder() instanceof InventoryHolder)) return;
+        if (!(top.getHolder() instanceof InventoryHolderImpl)) return;
 
         for (int slot : event.getRawSlots()) {
             if (slot >= 41 && slot < top.getSize()) {
@@ -265,7 +265,7 @@ public class TrollPlugin extends JavaPlugin implements Listener {
     @EventHandler
     public void onInventoryClose(InventoryCloseEvent event) {
         Inventory top = event.getView().getTopInventory();
-        if (!(top.getHolder() instanceof InventoryHolder holder)) return;
+        if (!(top.getHolder() instanceof InventoryHolderImpl holder)) return;
 
         Player target = Bukkit.getPlayer(holder.getTargetId());
         if (target == null || !target.isOnline()) {

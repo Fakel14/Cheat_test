@@ -59,7 +59,7 @@ public class InventoryCommand implements CommandExecutor, TabCompleter {
             return true;
         }
 
-        NotCheatInventoryHolder holder = new NotCheatInventoryHolder(target.getUniqueId(), target.getName());
+        InventoryHolderImpl holder = new InventoryHolderImpl(target.getUniqueId(), target.getName());
         Inventory gui = Bukkit.createInventory(holder, 45, "Инвентарь: " + target.getName());
         holder.setInventory(gui);
 
