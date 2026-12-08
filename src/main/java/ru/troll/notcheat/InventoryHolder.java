@@ -6,13 +6,13 @@ import org.bukkit.inventory.InventoryHolder;
 import java.util.UUID;
 
 /** Держатель GUI инвентаря: хранит, чей инвентарь мы сейчас смотрим. */
-public class NotCheatInventoryHolder implements InventoryHolder {
+public class InventoryHolderImpl implements InventoryHolder {
 
     private final UUID targetId;
     private final String targetName;
     private Inventory inventory;
 
-    public NotCheatInventoryHolder(UUID targetId, String targetName) {
+    public InventoryHolderImpl(UUID targetId, String targetName) {
         this.targetId = targetId;
         this.targetName = targetName;
     }
